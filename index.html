@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spielesammlung Spielwagen</title>
+<title>Spielesammlung</title>
 <style>
 :root{--bg:#f2f6ee;--surface:#fff;--ink:#1d2b24;--muted:#5b6b62;--line:#d5dfd0;--accent:#1f7a5a;--accent-ink:#fff;--sun:#f4b52e;--chip:#e6efe1;--danger:#b3372c;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#15201b;--surface:#1e2c26;--ink:#e8f0e9;--muted:#9db0a5;--line:#2f4238;--accent:#55c79b;--accent-ink:#0f2019;--chip:#2a3d34;--danger:#ff8b7e}}
@@ -13,6 +13,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,
 h1,h2,h3{font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif}
 h1{font-size:2.3rem;line-height:1.05;margin:8px 0 4px}
 .sub{color:var(--muted);margin:0 0 20px}
+.lang{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.lang button{padding:4px 12px;font-size:.85rem}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
 label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
@@ -49,12 +52,13 @@ button.danger{color:var(--danger)}
 </head>
 <body>
 <div class="wrap">
-  <h1>Spielesammlung Spielwagen</h1>
-  <p class="sub">Finde Spiele nach Gruppengröße und Thema.</p>
+  <div class="lang" id="lang" role="group" aria-label="Sprache / Language / Idioma"></div>
+  <h1 id="h1">Spielesammlung</h1>
+  <p class="sub" id="sub">Finde Spiele nach Gruppengröße und Thema.</p>
   <div class="panel">
     <div class="row">
-      <div class="f-q"><label for="q">Suche</label><input id="q" type="search" placeholder="Name oder Stichwort"></div>
-      <div class="f-n"><label for="n">Gruppengröße</label><input id="n" type="number" min="1" placeholder="z. B. 12"></div>
+      <div class="f-q"><label for="q" id="lq">Suche</label><input id="q" type="search" placeholder="Name oder Stichwort"></div>
+      <div class="f-n"><label for="n" id="ln">Gruppengröße</label><input id="n" type="number" min="1" placeholder="z. B. 12"></div>
       <button id="reset">Zurücksetzen</button>
     </div>
     <div class="tags" id="tagbar" role="group" aria-label="Themen"></div>
@@ -65,6 +69,8 @@ button.danger{color:var(--danger)}
 </div>
 <script type="application/json" id="seed">[{"id": "g1796450690333", "name": "fliegender Holländer", "min": 7, "max": 0, "desc": "Alle bis auf zwei stehen im Kreis. Die zwei gehen Hand in Hand um den Kreis und suchen sich zwei nebeneinanderstehende Spieler*innen aus und trennen ihre Hände. Daraufhin laufen diese in die eine Richtung, die zwei Außenspieler*innen in die andere Richtung um den Kreis herum und versuchen, die „Leerstelle“ als erstes zu erreichen. Beide Paare müssen sich an den Händen halten.", "tags": ["Bewegung", "Action", "Kreis"]}, {"id": "g1796450765979", "name": "Drachenschwanzjagd", "min": 8, "max": 0, "desc": "Alle Spieler bilden eine lange Schlange. Der Kopf versucht den Schwanz zu fangen und ihm ein Tuch, das ihm in der Hosentasche steckt, abzuluchsen.\nVariante: Zwei Drachen versuchen sich gegenseitig zu fangen.", "tags": ["Bewegung", "Action", "2 Teams"]}, {"id": "g1796450889886", "name": "Dreieckfangen", "min": 4, "max": 4, "desc": "Immer drei Spieler fassen sich an den Händen, einer ist die Zielscheibe. Ein Fänger versucht, diese zu fangen. Dabei darf er sich nicht über den Kreis beugen und muss die Zielscheibe auf dem Rücken treffen.", "tags": ["Bewegung", "Action", "Kooperativ"]}, {"id": "g1796451008435", "name": "Schwertträgerin", "min": 7, "max": 0, "desc": "Alle Spielerinnen stehen im Kreis, eine mit Schaumstoff Schwert in der Mitte. Wenn sie eine Spielerin damit abschlägt, muss die Schwertträgerin das Schwert schnell in die Mitte des Kreises legen (markierte Fläche) und versuchen, das Feld der Angeschlagenen vor dieser zu erreichen. Schafft sie es, darf sie sich hinsetzen und die andere Spielerin wird Schwertträgerin. Die andere Spielerin hingegen versucht, das Schwert zu erreichen, bevor die Schwertträgerin sitzt und sie mit dem Schwert abzuschlagen. Gelingt ihr das, versucht sie wiederum das Schwert in die Mitte zu legen und den freien Platz zu erreichen usw.", "tags": ["Action", "Bewegung"]}, {"id": "g1796451064181", "name": "Roboter steuern", "min": 3, "max": 0, "desc": "eine Ingenieurin lenkt durch Antippen der jeweiligen Schulter, zwei Roboter. Diese starten Rücken an Rücken stehend, mit….. dem Ziel, dass sie sich am Ende gegenüberstehen", "tags": ["Bewegung", "Weltraum"]}, {"id": "g1796451156445", "name": "Rundseilkreis", "min": 6, "max": 0, "desc": "Zwei Rundseilkreise\nAlle Kinder stehen um ein Rundseil herum und hüpfen abwechselnd in den Kreis und wieder heraus. Auf Signal des Spielleiters versuchen alle Kinder innerhalb des Kreises die Kinder außerhalb zu fangen. Diese versuchen in einen zweiten Rundseilkreis in einiger Entfernung zu flüchten.", "tags": ["Bewegung", "Action", "Fangen"]}, {"id": "g1796451264249", "name": "Tuch-Räuber", "min": 8, "max": 0, "desc": "Sich gegenseitig aus der Hosentasche/Hosenbund hängendes Tuch klauen. Hat man ein Tuch erwischt, muss man dieses noch bis zum markierten Unterschlupf (Matte) bringen; bis dort kann der Beklaute sein Tuch noch zurückerobern. Hat der Räuber den Unterschlupf erreicht, muss er dort bleiben, bis der nächste Räuber kommt", "tags": ["Action", "Fangen"]}, {"id": "g1796451304424", "name": "Hai Fangen", "min": 6, "max": 0, "desc": "Alle Kinder (Fische) bekommen ein rotes Tuch (Blutspur). Ein Kind ist der Hai, der ein Kind fangen darf, sobald es sein Tuch fallen gelassen hat und somit eine Blutspur hinterlässt. Das gejagte Kind darf ein anderes Tuch vom Boden aufheben um sich wieder zu schützen", "tags": ["Action", "Kooperativ", "Fangen"]}]</script>
 <script src="config.js"></script>
+<script src="translations-en.js"></script>
+<script src="translations-es.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
