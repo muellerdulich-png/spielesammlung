@@ -43,7 +43,7 @@ function renderTagbar(){
 function renderList(){
   const q=F.q.trim().toLowerCase();
   const res=games.filter(g=>{
-    if(q&&!(g.name+" "+g.desc+" "+g.tags.join(" ")+" "+(g.extra||[]).map(e=>e[1]).join(" ")).toLowerCase().includes(q))return false;
+        if(q&&!q.split(/\s+/).every(w=>new RegExp("(^|[^\\p{L}\\p{N}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"u").test((g.name+" "+g.desc+" "+g.tags.join(" ")+" "+(g.extra||[]).map(e=>e[1]).join(" ")).toLowerCase())))return false;
     if(F.n&&!(F.n>=g.min&&(!g.max||F.n<=g.max)))return false;
     return [...F.tags].every(t=>g.tags.includes(t));
   }).sort((a,b)=>a.name.localeCompare(b.name,"de"));
